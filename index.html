@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soumya Basu, PhD</title>
+<meta name="claude:search" content="Academic homepage for Soumya Basu, a postdoctoral fellow in microbial genomics and structural bioinformatics at Johns Hopkins Bloomberg School of Public Health. It sets out his research on antimicrobial resistance and enteric disease diagnostics, shows a schematic of his isolate-to-candidate pipeline, and lists 43 publications by year alongside appointments, teaching and service. Designed scholarly one-column faculty page with numbered sections, a sticky nav, and light and dark modes.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* faculty page with a designed frame: tinted hero with dot grid, numbered sections, panels, sticky nav.
+   palette is blue + amber (colourblind-safe); colour never carries meaning on its own. */
+:root{--bg:#fffdf9;--panel:#f6f3ec;--ink:#17181a;--mute:#5f6166;--line:#e4e0d7;--rule:#cdc8bc;
+      --accent:#0b5fa5;--accent2:#b25e00;--tint:#eef3f8}
+html[data-theme=dark]{--bg:#111315;--panel:#191c1f;--ink:#e9e9ea;--mute:#9a9ca1;--line:#262a2d;--rule:#3a3e42;
+      --accent:#7cb8e8;--accent2:#f0a854;--tint:#172028}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.62 "Source Serif 4",Georgia,serif;-webkit-font-smoothing:antialiased;transition:background .2s,color .2s}
+.wrap{max-width:42rem;margin:0 auto;padding:0 1.6rem}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent}
+a:hover{border-color:var(--accent)}
+h1,h2,h3{font-weight:600;margin:0;letter-spacing:-.005em}
+p{margin:0 0 .95rem}
+section{padding:2.9rem 0}
+.sans{font-family:"Source Sans 3",sans-serif}
+h2{font-family:"Source Sans 3",sans-serif;font-size:.76rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin-bottom:1.5rem;display:flex;align-items:center;gap:.7rem}
+h2::before{content:attr(data-n);font-size:.72rem;color:var(--accent);letter-spacing:.06em}
+h2::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--rule),transparent)}
+.reveal{opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none!important}*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;overflow:hidden;background:var(--tint);border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.5;
+  background-image:radial-gradient(currentColor 1px,transparent 1px);background-size:17px 17px;color:var(--rule);
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.hero .wrap{position:relative;padding-top:1.1rem;padding-bottom:2.2rem}
+.plate{position:absolute;top:-1.5rem;right:-7.5rem;width:24rem;height:24rem;pointer-events:none;opacity:.75}
+@media (max-width:52rem){.plate{opacity:.3;right:-12rem;top:1rem}}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(5px,-7px)}}
+.colony{animation:drift 11s ease-in-out infinite}
+.c2{animation-duration:14s;animation-delay:-4s}.c3{animation-duration:9s;animation-delay:-2s}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.eyebrow{font-family:"Source Sans 3",sans-serif;font-size:.7rem;font-weight:600;letter-spacing:.17em;text-transform:uppercase;color:var(--accent2)}
+#theme{background:none;border:1px solid var(--rule);border-radius:3px;color:var(--mute);font:600 .66rem/1 "Source Sans 3",sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:.42rem .7rem;cursor:pointer}
+#theme:hover{color:var(--ink);border-color:var(--mute)}
+h1{font-size:clamp(2.3rem,6.4vw,3.1rem);line-height:1.08;font-weight:700;margin-top:1.5rem}
+h1 small{display:block;font-family:"Source Sans 3",sans-serif;font-size:.26em;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-top:.7rem}
+.standfirst{font-size:1.16rem;max-width:30rem;margin:1rem 0 1.1rem;border-left:3px solid var(--accent);padding-left:.9rem}
+.meta{font-family:"Source Sans 3",sans-serif;font-size:.88rem;color:var(--mute);line-height:1.6}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:1.3rem 0 0}
+.chips span{font-family:"Source Sans 3",sans-serif;font-size:.72rem;letter-spacing:.04em;color:var(--mute);background:var(--bg);border:1px solid var(--line);border-radius:2rem;padding:.26rem .66rem}
+.stats{display:flex;flex-wrap:wrap;gap:0;margin-top:1.6rem;border:1px solid var(--line);border-radius:4px;background:var(--bg);overflow:hidden}
+.stats div{flex:1 1 7rem;padding:.8rem .9rem;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font-size:1.5rem;font-weight:700;line-height:1.1;color:var(--accent)}
+.stats small{font-family:"Source Sans 3",sans-serif;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+nav.sticky{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.sticky .wrap{display:flex;flex-wrap:wrap;gap:1.25rem;padding-top:.7rem;padding-bottom:.7rem;font-family:"Source Sans 3",sans-serif;font-size:.8rem}
+nav.sticky a{color:var(--mute);border:0;padding-bottom:.15rem;border-bottom:2px solid transparent}
+nav.sticky a:hover{color:var(--ink)}
+nav.sticky a.on{color:var(--ink);border-bottom-color:var(--accent2)}
+</style>
+<div class="hero">
+  <div class="wrap">
+    <svg class="plate" viewBox="0 0 200 200" aria-hidden="true">
+      <circle cx="100" cy="100" r="93" fill="var(--bg)" fill-opacity=".55" stroke="var(--rule)" stroke-width="1"/>
+      <circle cx="100" cy="100" r="76" fill="none" stroke="var(--accent)" stroke-opacity=".3" stroke-width="1" stroke-dasharray="2 7"/>
+      <g class="colony"><circle cx="74" cy="66" r="8" fill="var(--accent)" fill-opacity=".3"/><circle cx="74" cy="66" r="3" fill="var(--accent)" fill-opacity=".5"/></g>
+      <g class="colony c2"><circle cx="129" cy="85" r="12.5" fill="var(--accent2)" fill-opacity=".26"/><circle cx="129" cy="85" r="4.5" fill="var(--accent2)" fill-opacity=".45"/></g>
+      <g class="colony c3"><circle cx="93" cy="131" r="6" fill="var(--accent2)" fill-opacity=".32"/></g>
+      <g class="colony c2"><circle cx="141" cy="137" r="9" fill="var(--accent)" fill-opacity=".26"/></g>
+      <g class="colony c3"><circle cx="61" cy="113" r="4.5" fill="var(--accent)" fill-opacity=".38"/></g>
+      <g class="colony" stroke="var(--accent)" stroke-opacity=".38" stroke-width="2.6" stroke-linecap="round">
+        <line x1="48" y1="88" x2="57" y2="81"/><line x1="151" y1="110" x2="159" y2="118"/><line x1="88" y1="159" x2="98" y2="154"/>
+      </g>
+    </svg>
+    <div class="topbar">
+      <span class="eyebrow">Johns Hopkins University</span>
+      <button id="theme" aria-label="Switch colour theme" aria-live="polite"><span id="tlabel">Dark mode</span></button>
+    </div>
+    <h1>Soumya Basu<small>Ph.D., F.L.S.</small></h1>
+    <p class="standfirst">Postdoctoral fellow in microbial genomics and structural bioinformatics.</p>
+    <p class="meta">Department of International Health, Bloomberg School of Public Health<br>
+    615 N Wolfe St, Room W5616, Baltimore, MD 21205 &middot;
+    <a href="mailto:sbasu12@jh.edu">sbasu12@jh.edu</a></p>
+    <div class="chips"><span>Antimicrobial resistance</span><span>Bacterial WGS</span>
+      <span>Structural bioinformatics</span><span>Enteric disease diagnostics</span><span>Vaccine design</span></div>
+    <div class="stats">
+      <div><b>43</b><small>Publications</small></div>
+      <div><b>21</b><small>h-index</small></div>
+      <div><b>32</b><small>i10-index</small></div>
+      <div><b>30+</b><small>Journals reviewed</small></div>
+    </div>
+  </div>
+</div>
+<nav class="sticky"><div class="wrap">
+  <a href="#research">Research</a><a href="#publications">Publications</a><a href="#appointments">Appointments</a>
+  <a href="#methods">Methods</a><a href="#service">Awards &amp; service</a><a href="#contact">Contact</a>
+  <a href="https://orcid.org/0000-0003-3617-2106">ORCID &#8599;</a>
+</div></nav>
+
+<style>
+#research .lede{font-size:1.1rem}
+.themes{margin-top:1.8rem;display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.themes article{background:var(--bg);padding:1.2rem 1.3rem;display:grid;grid-template-columns:1fr 3.1rem;gap:1rem}
+.themes article .ico{width:3.1rem;height:3.1rem;margin-top:.15rem}
+@media (max-width:30rem){.themes article{grid-template-columns:1fr}.themes article .ico{display:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes dash{to{stroke-dashoffset:-56}}
+@keyframes flow{0%{transform:translateX(0)}60%,100%{transform:translateX(26px)}}
+@keyframes throb{0%,100%{opacity:.45}50%{opacity:1}}
+.ring{transform-origin:50% 50%;animation:spin 34s linear infinite}
+.ticks{stroke-dasharray:2 6;animation:dash 10s linear infinite}
+.sample{animation:flow 5.5s ease-in-out infinite}
+.ligand{animation:throb 4s ease-in-out infinite}
+.themes h3{font-size:1.06rem;margin-bottom:.35rem;display:flex;gap:.6rem;align-items:baseline}
+.themes h3 em{font-family:"Source Sans 3",sans-serif;font-style:normal;font-size:.7rem;font-weight:600;letter-spacing:.1em;color:var(--accent2);border:1px solid var(--line);border-radius:2px;padding:.1rem .35rem;white-space:nowrap}
+.themes p{font-size:.96rem;color:var(--mute);margin:0}
+.themes i{color:var(--ink)}
+figure{margin:2rem 0 0;padding:1.3rem;background:var(--panel);border:1px solid var(--line);border-radius:4px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-family:"Source Sans 3",sans-serif;font-size:.81rem;color:var(--mute);line-height:1.55;margin-top:.9rem;padding-top:.7rem;border-top:1px solid var(--rule)}
+figcaption b{color:var(--ink);font-weight:600}
+.fig-label{font:600 9px "Source Sans 3",sans-serif;letter-spacing:.09em;text-transform:uppercase}
+</style>
+<section class="wrap reveal" id="research">
+  <h2 data-n="01">Research</h2>
+  <p class="lede">My work asks a narrow question with clinical consequences: when a bacterial isolate stops
+  responding to an antibiotic, what exactly changed, and does that change leave anything we can measure or
+  target? I approach it from the genome and from the protein structure at once, and test the answers against the
+  phenotype recorded in the clinic.</p>
+  <div class="themes">
+    <article>
+      <div><h3>Resistance mechanisms at residue resolution <em>01</em></h3>
+      <p>Whole-genome sequencing of clinical isolates with docking and molecular dynamics: PmrB mutations behind
+      variable colistin susceptibility in <i>Klebsiella pneumoniae</i>, the MefA&ndash;MsrD efflux pair governing
+      macrolide susceptibility in <i>Streptococcus pneumoniae</i>, meropenem resistance emerging among cefotaxime
+      non-susceptible pneumococci, and masked gentamicin resistance in <i>Burkholderia pseudomallei</i>.</p>
+    </div>
+      <svg class="ico" aria-hidden="true" viewBox="0 0 100 100">
+        <g class="ring"><circle cx="50" cy="50" r="40" fill="none" stroke="var(--accent)" stroke-width="4" class="ticks"/></g>
+        <circle cx="50" cy="50" r="27" fill="none" stroke="var(--accent2)" stroke-width="2.6" stroke-dasharray="46 17"/>
+        <circle cx="50" cy="50" r="14" fill="none" stroke="var(--rule)" stroke-width="2.6" stroke-dasharray="17 10"/>
+        <circle cx="50" cy="50" r="4" fill="var(--accent)"/>
+      </svg>
+    </article>
+    <article>
+      <div><h3>Markers that hold as resistance evolves <em>02</em></h3>
+      <p>Clonal and pan-genome analysis of carbapenem-resistant Enterobacteriaceae, including evidence that
+      aerobactin is a more dependable marker of hypervirulent carbapenem-resistant <i>K. pneumoniae</i> than the
+      unstable RmpA2, and surveys of the shifting resistance landscape in neonatal sepsis.</p>
+    </div>
+      <svg class="ico" aria-hidden="true" viewBox="0 0 100 100">
+        <path d="M18 76 C18 42 34 20 55 20 C74 20 84 35 84 50 C84 65 74 73 61 73" fill="none"
+              stroke="var(--accent)" stroke-width="3.6" stroke-linecap="round"/>
+        <circle cx="18" cy="76" r="5" fill="var(--accent)"/><circle cx="55" cy="20" r="5" fill="var(--accent)"/>
+        <circle cx="84" cy="50" r="5" fill="var(--rule)"/>
+        <g class="ligand"><circle cx="58" cy="60" r="8" fill="none" stroke="var(--accent2)" stroke-width="3.2"/></g>
+      </svg>
+    </article>
+    <article>
+      <div><h3>Diagnostics that work away from a laboratory <em>03</em></h3>
+      <p>At Johns Hopkins I develop field-deployable assays for enteric disease and coordinate the clinical trials
+      that evaluate them, including controlled human infection work on oral ETEC vaccination and the gut
+      microbiota's influence on the protection it confers.</p>
+    </div>
+      <svg class="ico" aria-hidden="true" viewBox="0 0 100 100">
+        <rect x="12" y="33" width="76" height="34" rx="6" fill="none" stroke="var(--accent)" stroke-width="3.4"/>
+        <g class="sample"><circle cx="26" cy="50" r="5" fill="var(--accent2)"/></g>
+        <line x1="58" y1="37" x2="58" y2="63" stroke="var(--accent2)" stroke-width="3.6" stroke-linecap="round"/>
+        <line x1="70" y1="37" x2="70" y2="63" stroke="var(--rule)" stroke-width="3.6" stroke-linecap="round"/>
+      </svg>
+    </article>
+  </div>
+  <figure>
+    <svg viewBox="0 0 640 132" role="img" aria-label="Workflow: clinical isolate, to sequencing and susceptibility testing, to structural modelling, to a diagnostic marker or candidate therapy, validated against the clinical phenotype">
+      <g fill="var(--bg)" stroke="var(--rule)" stroke-width="1"><rect x="1" y="26" width="118" height="54" rx="3"/><rect x="167" y="26" width="118" height="54" rx="3"/><rect x="333" y="26" width="118" height="54" rx="3"/><rect x="499" y="26" width="140" height="54" rx="3"/></g>
+      <g class="fig-label" fill="var(--accent2)"><text x="10" y="20">i</text><text x="176" y="20">ii</text><text x="342" y="20">iii</text><text x="508" y="20">iv</text></g>
+      <g font-family="Source Sans 3, sans-serif" font-size="12" fill="var(--ink)">
+        <text x="14" y="48">Clinical isolate</text><text x="14" y="66" fill="var(--mute)">phenotype, MIC</text>
+        <text x="180" y="48">WGS + AMR</text><text x="180" y="66" fill="var(--mute)">variants, clonality</text>
+        <text x="346" y="48">Structure</text><text x="346" y="66" fill="var(--mute)">docking, dynamics</text>
+        <text x="512" y="48">Marker or lead</text><text x="512" y="66" fill="var(--mute)">assay, therapy</text>
+      </g>
+      <g stroke="var(--accent)" stroke-width="1.5" fill="none" stroke-linecap="round">
+        <path d="M119 53h42"/><path d="M285 53h42"/><path d="M451 53h42"/>
+        <path d="M157 48.5l5.5 4.5-5.5 4.5"/><path d="M323 48.5l5.5 4.5-5.5 4.5"/><path d="M489 48.5l5.5 4.5-5.5 4.5"/>
+      </g>
+      <g stroke="var(--accent2)" stroke-width="1.3" fill="none" stroke-linecap="round">
+        <path d="M569 81v16H60v-12" stroke-dasharray="4 4"/><path d="M55.5 89l4.5-6 4.5 6"/>
+      </g>
+      <text x="320" y="118" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="10.5" fill="var(--mute)">validated against the clinical phenotype</text>
+    </svg>
+    <figcaption><b>Figure 1.</b> The working pipeline. Genotype and structure are interpreted together, and every
+    proposed marker or candidate returns to the measured phenotype before it is reported.</figcaption>
+  </figure>
+</section>
+
+<style>
+.pubyear{display:grid;grid-template-columns:3.6rem 1fr;gap:1.1rem;padding:1.1rem 0;border-top:1px solid var(--line)}
+.pubyear:first-of-type{border-top:0;padding-top:.2rem}
+.pubyear h3{font-family:"Source Sans 3",sans-serif;font-size:.82rem;font-weight:600;color:var(--mute);padding-top:.3rem;position:relative}
+.pubyear h3::after{content:"";position:absolute;left:0;top:1.7rem;bottom:-1.6rem;width:1px;background:var(--line)}
+ol.pubs{list-style:none;margin:0;padding:0}
+ol.pubs li{font-size:.97rem;line-height:1.48;margin-bottom:.7rem;padding:.1rem 0 .1rem .95rem;border-left:2px solid var(--line);transition:border-color .2s}
+ol.pubs li:hover{border-left-color:var(--accent2)}
+ol.pubs li:last-child{margin-bottom:0}
+ol.pubs i{color:var(--mute)}
+.kind{font-family:"Source Sans 3",sans-serif;font-size:.66rem;letter-spacing:.07em;text-transform:uppercase;color:var(--accent2);border:1px solid var(--line);border-radius:2px;padding:0 .3rem;margin-left:.4rem;white-space:nowrap}
+.pubnote{font-family:"Source Sans 3",sans-serif;font-size:.85rem;color:var(--mute);margin:1.5rem 0 0;padding:.8rem 1rem;background:var(--panel);border:1px solid var(--line);border-radius:4px}
+@media (max-width:30rem){.pubyear{grid-template-columns:1fr;gap:.4rem}.pubyear h3::after{display:none}}
+</style>
+<section class="wrap reveal" id="publications">
+  <h2 data-n="02">Publications</h2>
+  <div class="pubyear"><h3>2026</h3><ol class="pubs"><li>Computational identification of marine-derived therapeutic leads targeting the acyl-homoserine-lactone synthase (AHL) in drug-resistant Acinetobacter baumannii (Strain AYE) <i>Molecular Diversity</i></li><li>From Target to Candidate: A Stepwise Guide to Modern Computational Drug Discovery <i>Computer-Aided Drug Design: Principles, Techniques, and Applications</i></li><li>Influence of Gut Microbiota on Immune Responses and Protection in Volunteers Receiving the Live Attenuated Oral ETEC Vaccine ACE257 followed by Virulent ETEC H10407 Challenge</li><li>Microbial Dynamics: Classification and Functional Roles in Fermented Foods <i>Harnessing Microbes for Sustainable Food Systems</i><span class="kind">book chapter</span></li><li>Probing conserved catalytic domains in RNA polymerases of severe acute respiratory syndrome coronavirus, human metapneumovirus and respiratory syncytial virus for computational insights <i>Results in Chemistry</i></li><li>Waning immunity and the future of booster vaccination strategies in global vaccine programs post COVID-19 <i>Human Vaccines &amp; Immunotherapeutics</i></li></ol></div>
+<div class="pubyear"><h3>2025</h3><ol class="pubs"><li>Computational advancements to facilitate therapeutic application of phytochemicals: Where do we stand? <i>Discover Applied Sciences</i></li><li>The evolution of superbugs in space: a genomic perspective on pathogens in the International Space Station environment <i>Journal of Genetic Engineering and Biotechnology</i></li><li>Wastewater: A Reservoir of Antibiotic Resistance - Exploring the Impact on Public Health and the Environment <i>Defence Life Science Journal</i></li></ol></div>
+<div class="pubyear"><h3>2024</h3><ol class="pubs"><li>A Comprehensive Review of Antimicrobial Agents Against Clinically Important Bacterial Pathogens: Prospects for Phytochemicals <i>Phytotherapy Research</i></li><li>Utilization of non-concentrated banana pseudostem sap waste for converting to bioethanol: In vitro and in silico evidence <i>Waste Management Bulletin</i></li><li>JN.1: ongoing considerations of the shifting landscape of SARS-CoV-2 variants <i>Future Microbiology</i></li><li>Coinfections in human papillomavirus associated cancers and prophylactic recommendations <i>Reviews in Medical Virology</i></li><li>Anti-bacterial compounds from Indian curry-leaf tree Murraya koenigii have potential to inhibit carbapenem-resistant Streptococcus pneumoniae <i>Clinical Epidemiology and Global Health</i></li><li>Cefiderocol susceptibility endows hope in treating carbapenem-resistant Pseudomonas aeruginosa: insights from in vitro and in silico evidence <i>RSC Advances</i></li><li>Changing Landscape of Antimicrobial Resistance in Neonatal Sepsis: An in silico Analyses of Multidrug Resistance in Klebsiella pneumoniae <i>The Pediatric infectious disease journal</i></li><li>Designing multi-epitope vaccine against human cytomegalovirus integrating pan-genome and reverse vaccinology pipelines <i>Biologicals</i></li><li>G-Quadruplexes as a Promising Frontier in Cancer Therapy <i>Recent Trends in Diabetes and Cancer Research and its Management</i><span class="kind">book chapter</span></li><li>Impact of PmrB mutations on clinical Klebsiella pneumoniae with variable colistin-susceptibilities: Structural insights and potent therapeutic solutions <i>Chemical Biology and Drug Design</i></li><li>Integrating pan-genome and reverse vaccinology to design multi-epitope vaccine against Herpes simplex virus type-1 <i>Biotech</i></li><li>Prophylactic and therapeutic measures for emerging and re-emerging viruses: artificial intelligence and machine learning - the key to a promising future <i>Health and Technology</i></li><li>Whole genome analysis reveals unique traits of SARS-CoV-2 in pediatric patients <i>Gene</i></li></ol></div>
+<div class="pubyear"><h3>2023</h3><ol class="pubs"><li>Impact of the COVID-19 pandemic on routine vaccine landscape: A global perspective <i>Human Vaccines and Immunotherapeutics</i></li><li>Bioactive phytocompounds against specific target proteins of Borrelia recurrentis responsible for louse-borne relapsing fever: Genomics and structural bioinformatics evidence <i>Medical and Veterinary Entomology</i></li><li>Genomics and structural insight into the masking of gentamicin-resistance in clinical Burkholderia pseudomallei strain VB29710 from India <i>Diagnostic Microbiology and Infectious Disease</i></li><li>Integrated Approach for Bioethanol and Paper Production using Populus deltoides Wood Biomass: An Experimental Study <i>AgroEnvironmental Sustainability</i></li><li>Structure Elucidation and Interaction Dynamics of MefA-MsrD Efflux Proteins in Streptococcus pneumoniae: Impact on Macrolide Susceptibility <i>ACS Omega</i></li></ol></div>
+<div class="pubyear"><h3>2022</h3><ol class="pubs"><li>Multi-Epitope Vaccine for Monkeypox Using Pan-Genome and Reverse Vaccinology Approaches <i>Viruses</i></li><li>Designing Anti-Microbial Peptides Against Major β-Lactamase Enzymes in Clinically Important Gram-Negative Bacterial Pathogens: An In-Silico Study <i>Probiotics and Antimicrobial Proteins</i></li><li>Datasets comprising the quality validations of simulated protein-ligand complexes and SYBYL docking scores of bioactive natural compounds as inhibitors of Mycobacterium tuberculosis protein-targets <i>Data in Brief</i></li><li>Emergence of Meropenem Resistance Among Cefotaxime Non-susceptible Streptococcus pneumoniae: Evidence and Challenges <i>Frontiers in Microbiology</i></li><li>Network metrics, structural dynamics and density functional theory calculations identified a novel Ursodeoxycholic Acid derivative against therapeutic target Parkin for Parkinson&#x27;s disease <i>Computational and Structural Biotechnology Journal</i></li><li>Non-steroidal anti-inflammatory drugs ketorolac and etodolac can augment the treatment against pneumococcal meningitis by targeting penicillin-binding proteins <i>Microbial Pathogenesis</i></li></ol></div>
+<div class="pubyear"><h3>2021</h3><ol class="pubs"><li>Utilization of bio-polymeric additives for a sustainable production strategy in pulp and paper manufacturing: A comprehensive review <i>Carbohydrate Polymer Technologies and Applications</i></li><li>In silico structure evaluation of BAG3 and elucidating its association with bacterial infections through protein–protein and host‐pathogen interaction analysis <i>Journal of Cellular Biochemistry</i></li><li>In-silico strategies to combat COVID-19: A comprehensive review <i>Biotechnology and Genetic Engineering Reviews</i></li><li>Aerobactin Seems To Be a Promising Marker Compared With Unstable RmpA2 for the Identification of Hypervirulent Carbapenem-Resistant Klebsiella pneumoniae: In Silico and In Vitro Evidence <i>Frontiers in Cellular and Infection Microbiology</i></li><li>Identification of bioactive natural compounds as efficient inhibitors against Mycobacterium tuberculosis protein-targets: A molecular docking and molecular dynamics simulation study <i>Journal of Molecular Liquids</i></li><li>Identification of potential carboxylic acid-containing drug candidate to design novel competitive NDM inhibitors: An in-silico approach comprising combined virtual screening and molecular dynamics simulation <i>bioRxiv</i><span class="kind">preprint</span></li></ol></div>
+<div class="pubyear"><h3>2020</h3><ol class="pubs"><li>Novel cyclohexanone compound as a potential ligand against SARS-CoV-2 main-protease <i>Microbial Pathogenesis</i></li><li>A perspective on online-education: Survey on university Social Science faculties for critical assessment of Microsoft Teams as a reference tool <i>Efficacy of Microsoft Teams during COVID-19- A Survey</i><span class="kind">book chapter</span></li></ol></div>
+<div class="pubyear"><h3>2019</h3><ol class="pubs"><li>Chemoenzymatic saccharification of Artocarpus Heterophyllus L. (jackfruit) peel waste and its utilization for bioethanol production <i>Indian forester</i></li></ol></div>
+<div class="pubyear"><h3>2016</h3><ol class="pubs"><li>Curcumin and Ellagic acid synergistically induce ROS generation, DNA damage, p53 accumulation and apoptosis in HeLa cervical carcinoma cells <i>Biomedicine &amp; Pharmacotherapy</i></li></ol></div>
+  <p class="pubnote">Complete and current list:
+  <a href="https://orcid.org/0000-0003-3617-2106">ORCID 0000-0003-3617-2106</a> &middot;
+  <a href="https://scholar.google.com/citations?view_op=search_authors&amp;mauthors=Soumya+Basu">Google Scholar</a></p>
+</section>
+
+<style>
+.rows .row{display:grid;grid-template-columns:7.4rem 1fr;gap:1.1rem;padding:1rem 0 1rem 1.2rem;border-left:2px solid var(--line);position:relative}
+.rows .row::before{content:"";position:absolute;left:-5px;top:1.45rem;width:8px;height:8px;border-radius:50%;background:var(--rule)}
+.rows .row.now::before{background:var(--accent2);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent2) 22%,transparent)}
+.rows .when{font-family:"Source Sans 3",sans-serif;font-size:.83rem;color:var(--mute);padding-top:.22rem}
+.rows h3{font-size:1.03rem;font-weight:600;margin-bottom:.12rem}
+.rows .where{font-size:.94rem;color:var(--mute);margin:0 0 .3rem}
+.rows .what{font-size:.94rem;margin:0}
+.tag-now{font-family:"Source Sans 3",sans-serif;font-size:.62rem;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--accent2);border:1px solid var(--accent2);border-radius:2px;padding:.08rem .34rem;margin-left:.45rem;vertical-align:.16rem}
+@media (max-width:30rem){.rows .row{grid-template-columns:1fr;gap:.25rem}.rows .when{padding-top:0}}
+</style>
+<section class="wrap rows reveal" id="appointments">
+  <h2 data-n="03">Appointments</h2>
+  <div class="row now"><div class="when">2024&ndash;present</div><div>
+    <h3>Postdoctoral Fellow<span class="tag-now">current</span></h3>
+    <p class="where">Bloomberg School of Public Health, Johns Hopkins University. PI: Dr Subhra Chakraborty</p>
+    <p class="what">Field-deployable diagnostic assays for enteric disease; bacterial WGS with AMR and clonal
+    analysis; clinical trial coordination; training of students and junior investigators. NIH&ndash;NIAID
+    postdoctoral fellowship.</p></div></div>
+  <div class="row"><div class="when">2023&ndash;2024</div><div>
+    <h3>Assistant Professor</h3>
+    <p class="where">Department of Biotechnology, NIST University, Berhampur</p>
+    <p class="what">Founding faculty member: established laboratory infrastructure, taught postgraduate theory and
+    practical courses, prepared grant proposals, advised the Institute Innovation Council.</p></div></div>
+  <div class="row"><div class="when">2019&ndash;2023</div><div>
+    <h3>ICMR Research Assistant and Visiting Researcher</h3>
+    <p class="where">Medical &amp; Biological Computing Laboratory, VIT Vellore, with the Department of Clinical
+    Microbiology, Christian Medical College, Vellore</p>
+    <p class="what">Genomic and structural analysis of multidrug-resistant clinical isolates, clonal epidemiology,
+    translational antibiotic research, laboratory management.</p></div></div>
+  <div class="row"><div class="when">2016&ndash;2019</div><div>
+    <h3>Junior Research Fellow</h3>
+    <p class="where">Forest Products Division, Forest Research Institute, Dehradun</p>
+    <p class="what">Chemical and biochemical conversion of waste biomass to bioethanol and bio-based products.</p></div></div>
+  <div class="row"><div class="when">2015&ndash;2016</div><div>
+    <h3>Research and Development Trainee</h3>
+    <p class="where">Panacea Biotec Ltd., New Delhi</p>
+    <p class="what">Pneumococcal polysaccharide conjugate vaccine development: upstream process design, molecular
+    and biochemical analysis, downstream processing.</p></div></div>
+</section>
+
+<section class="wrap rows reveal">
+  <h2 data-n="04">Education</h2>
+  <div class="row"><div class="when">2023</div><div>
+    <h3>Ph.D., Microbiology and Bioinformatics</h3>
+    <p class="where">Vellore Institute of Technology. Supervisor: Prof. Anand Anbarasu; advisor: Dr V. Balaji,
+    CMC Vellore</p>
+    <p class="what">Genomics and structural bioinformatics of the interactions between antimicrobial drugs and
+    multidrug-resistant bacterial pathogens.</p></div></div>
+  <div class="row"><div class="when">2015</div><div>
+    <h3>M.Sc., Biotechnology</h3>
+    <p class="where">Utkal University, Bhubaneswar. DBT national programme; 82%</p>
+    <p class="what">Curcumin and ellagic acid synergistically activating the TLR4/MyD88 response through
+    intracellular ROS generation in cervical carcinoma cells.</p></div></div>
+  <div class="row"><div class="when">2013</div><div>
+    <h3>B.Sc., Microbiology (Honours)</h3>
+    <p class="where">University of Calcutta, Kolkata</p></div></div>
+</section>
+
+<style>
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.grid2 > div{background:var(--bg);padding:1.1rem 1.2rem}
+.grid2 h3{font-family:"Source Sans 3",sans-serif;font-size:.74rem;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--accent);margin-bottom:.5rem}
+.grid2 p{font-size:.94rem;color:var(--mute);margin:0}
+ul.plain{list-style:none;margin:0;padding:0;font-size:.94rem}
+ul.plain li{padding:.5rem 0;border-bottom:1px solid var(--line);line-height:1.45}
+ul.plain li:last-child{border-bottom:0}
+ul.plain .yr{font-family:"Source Sans 3",sans-serif;font-size:.78rem;color:var(--mute);margin-left:.35rem;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.6rem 2.2rem}
+.cols h3{font-family:"Source Sans 3",sans-serif;font-size:.74rem;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--mute);margin-bottom:.3rem;padding-bottom:.3rem;border-bottom:2px solid var(--accent)}
+.cols div:nth-child(2) h3{border-bottom-color:var(--accent2)}
+</style>
+<section class="wrap reveal" id="methods">
+  <h2 data-n="05">Methods</h2>
+  <div class="grid2">
+    <div><h3>Computational</h3><p>WGS workflows, phylogenetics, pan-genome and clonal analysis, molecular docking
+      and dynamics, <i>in silico</i> pharmacokinetics, reverse vaccinology, immunoinformatics. Linux, R, Python.</p></div>
+    <div><h3>Microbiology</h3><p>Isolation, culture and identification, media design, susceptibility testing
+      (VITEK MS), bioreactor operation, diagnostic assay design.</p></div>
+    <div><h3>Molecular &amp; cell biology</h3><p>Cell culture and viability assays, PCR and primer design,
+      chromatography (&Auml;kta Explorer), apoptosis assays, blotting, immunocytochemistry, microscopy.</p></div>
+    <div><h3>Biochemistry</h3><p>Isolation and quantification of biomolecules, process optimisation,
+      spectrophotometry, biomass conversion, bioethanol production.</p></div>
+  </div>
+</section>
+
+<section class="wrap reveal">
+  <h2 data-n="06">Teaching and training</h2>
+  <div class="cols">
+    <div>
+      <h3>Taught &amp; mentored</h3>
+      <ul class="plain">
+        <li>Postgraduate Biotechnology, theory and practical, NIST University <span class="yr">2023&ndash;24</span></li>
+        <li>Curriculum design and laboratory set-up, founding faculty <span class="yr">2023&ndash;24</span></li>
+        <li>Student mentoring and scientific communication, VIT Vellore <span class="yr">2019&ndash;23</span></li>
+        <li>Students and junior investigators, Johns Hopkins <span class="yr">2024&ndash;</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Certified training</h3>
+      <ul class="plain">
+        <li>Basic Human Subjects Research, Johns Hopkins BSPH <span class="yr">2024</span></li>
+        <li>Best Practices for Clinical Research, BSPH <span class="yr">2024</span></li>
+        <li>Participating in Vaccine Research, BSPH <span class="yr">2024</span></li>
+        <li>Bacterial Genomics and Bioinformatics, Wellcome Genome Campus &amp; Sanger <span class="yr">2020</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap reveal" id="service">
+  <h2 data-n="07">Awards and service</h2>
+  <div class="cols">
+    <div>
+      <h3>Awards</h3>
+      <ul class="plain">
+        <li>NIH&ndash;NIAID Postdoctoral Fellowship, Johns Hopkins <span class="yr">2024</span></li>
+        <li>First prize, poster, Intl. Conference on Structural Bioinformatics and Computer-Aided Drug Design
+        <span class="yr">2022</span></li>
+        <li>ICMR Research Fellowship, Government of India <span class="yr">2019&ndash;22</span></li>
+        <li>ICFRE Junior Research Fellowship, Government of India <span class="yr">2016&ndash;19</span></li>
+        <li>DBT Industrial Traineeship and Postgraduate Scholarship <span class="yr">2013&ndash;16</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Service</h3>
+      <ul class="plain">
+        <li>Elected Fellow, The Linnean Society of London <span class="yr">2025&ndash;</span></li>
+        <li>American Society of Tropical Medicine and Hygiene <span class="yr">2025&ndash;</span></li>
+        <li>American Society for Microbiology <span class="yr">2023&ndash;26</span></li>
+        <li>Bioinformatics and Drug Discovery Society, India, life member <span class="yr">2022&ndash;</span></li>
+        <li>Co-chair of Communications, JHU Postdoctoral Association <span class="yr">2024&ndash;25</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--tint);border-top:1px solid var(--line);margin-top:1.4rem}
+footer .wrap{padding-top:2.4rem;padding-bottom:3.4rem;position:relative}
+.helix{position:absolute;right:.6rem;bottom:1.6rem;width:9.5rem;height:9.5rem;pointer-events:none;opacity:.6}
+@media (max-width:44rem){.helix{opacity:.22;right:-1rem}}
+@keyframes sway{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.helix g{animation:sway 8s ease-in-out infinite}
+.helix g:nth-child(2){animation-delay:-2.6s}.helix g:nth-child(3){animation-delay:-5.2s}
+footer p{font-size:.98rem}
+footer .meta{margin-top:1rem}
+.mailrow{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0 0}
+.mailrow a{font-family:"Source Sans 3",sans-serif;font-size:.86rem;border:1px solid var(--accent);border-radius:3px;padding:.4rem .8rem}
+.mailrow a:hover{background:var(--accent);color:var(--bg)}
+</style>
+<footer id="contact">
+  <div class="wrap">
+    <svg class="helix" viewBox="0 0 120 120" aria-hidden="true">
+      <g>
+        <path d="M30 10 C70 35 70 85 30 110" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-opacity=".7"/>
+        <path d="M90 10 C50 35 50 85 90 110" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-opacity=".45"/>
+      </g>
+      <g stroke="var(--accent2)" stroke-width="2.4" stroke-linecap="round" stroke-opacity=".75">
+        <line x1="42" y1="27" x2="78" y2="27"/><line x1="56" y1="49" x2="64" y2="49"/>
+      </g>
+      <g stroke="var(--accent2)" stroke-width="2.4" stroke-linecap="round" stroke-opacity=".75">
+        <line x1="56" y1="71" x2="64" y2="71"/><line x1="42" y1="93" x2="78" y2="93"/>
+      </g>
+    </svg>
+    
+    <h2 data-n="08">Contact</h2>
+    <p>I welcome collaboration on bacterial genomics, antimicrobial resistance and diagnostics, and I am glad to
+    advise students and early-career researchers.</p>
+    <div class="mailrow">
+      <a href="mailto:sbasu12@jh.edu">sbasu12@jh.edu</a>
+      <a href="mailto:soumyabasu112@gmail.com">soumyabasu112@gmail.com</a>
+    </div>
+    <p class="meta">Room W5616, Johns Hopkins Bloomberg School of Public Health, 615 N Wolfe St, Baltimore, MD
+    21205<br>ORCID 0000-0003-3617-2106 &middot; Last updated December 2026</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement,btn=document.getElementById('theme'),
+      label=document.getElementById('tlabel'),KEY='sb-theme',saved=null;
+  try{saved=localStorage.getItem(KEY)}catch(e){}
+  var sys=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)');
+  function paint(m){root.setAttribute('data-theme',m);label.textContent=m==='dark'?'Light mode':'Dark mode';}
+  paint(saved||(sys&&sys.matches?'dark':'light'));
+  if(!saved&&sys&&sys.addEventListener)sys.addEventListener('change',function(e){
+    var s=null;try{s=localStorage.getItem(KEY)}catch(err){}
+    if(!s)paint(e.matches?'dark':'light');
+  });
+  btn.addEventListener('click',function(){
+    var n=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    paint(n);try{localStorage.setItem(KEY,n)}catch(e){}
+  });
+
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items=[].slice.call(document.querySelectorAll('.reveal'));
+  if(reduce||!('IntersectionObserver' in window)){items.forEach(function(el){el.classList.add('in')})}
+  else{
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    items.forEach(function(el){io.observe(el)});
+  }
+  var links=[].slice.call(document.querySelectorAll('nav.sticky a[href^="#"]'));
+  var targets=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function mark(){
+    var y=window.scrollY+140,cur=-1;
+    targets.forEach(function(t,i){if(t&&t.offsetTop<=y)cur=i});
+    links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+  }
+  mark();window.addEventListener('scroll',mark,{passive:true});
+})();
+</script>
+</body>
+</html>
